@@ -65,3 +65,10 @@
 .admin-form-success-actions{justify-content:flex-start;margin-top:16px}
 .admin-dashboard__actions{justify-content:flex-end}
 @media(max-width:600px){.admin-form-card{padding:18px}.admin-form-grid{grid-template-columns:1fr;gap:16px}.admin-form-field--full{grid-column:auto}.admin-form-actions .button,.admin-form-success-actions .button{flex:1}}
+
+/* Aksi pengelolaan aset untuk Admin */
+.asset-card__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.asset-card__actions .asset-card__action{align-self:auto}
+.button--danger{border-color:#f0c5c2;color:#a32118;background:#fff}
+.button--danger:hover{background:#fff4f2}
+.asset-card__action:disabled{opacity:.6;cursor:wait}
