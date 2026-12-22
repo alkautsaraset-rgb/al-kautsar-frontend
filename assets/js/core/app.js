@@ -1,6 +1,6 @@
-import { renderAssetsPage } from "../pages/AssetsPage.js";
+import { renderAssetsPage } from "../pages/AssetsPageV2.js";
 import { renderAdminDashboardPage } from "../pages/AdminDashboardPageV2.js";
-import { renderAdminAssetFormPage } from "../pages/AdminAssetFormPage.js";
+import { renderAdminAssetFormPage } from "../pages/AdminAssetFormPageV2.js";
 import { openLoginDialog } from "../pages/LoginPage.js";
 import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
 
@@ -36,7 +36,8 @@ function renderApplicationShell() {
 
   window.addEventListener("alkautsar:show-inventory", renderAssetsPage);
   window.addEventListener("alkautsar:show-dashboard", renderAdminDashboardPage);
-  window.addEventListener("alkautsar:show-add-asset", renderAdminAssetFormPage);
+  window.addEventListener("alkautsar:show-add-asset", () => renderAdminAssetFormPage());
+  window.addEventListener("alkautsar:edit-asset", (event) => renderAdminAssetFormPage(event.detail?.assetId));
 }
 
 function renderHeaderActions() {
