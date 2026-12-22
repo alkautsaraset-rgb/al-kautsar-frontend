@@ -36,3 +36,8 @@
 .admin-dashboard__footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border:1px solid var(--color-border);border-radius:14px;background:#fff}
 .admin-dashboard__footer p{margin:0;color:var(--color-muted);font-size:.86rem;line-height:1.5}
 @media(max-width:700px){.admin-dashboard__cards,.admin-dashboard__sections{grid-template-columns:1fr}}
+
+@media(max-width:420px){
+  .header-actions .header-tag--button{display:inline-flex}
+  .header-actions{flex-wrap:wrap;justify-content:flex-end}
+}
