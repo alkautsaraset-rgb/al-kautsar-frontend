@@ -1,6 +1,8 @@
 import { getInventoryData } from "../services/AssetService.js";
 import { renderAssetCard } from "../components/AssetCard.js";
 import { renderAssetFilters } from "../components/AssetFilters.js";
+import { getAdminSession } from "../services/AuthService.js";
+import { deleteAdminAsset } from "../services/AdminAssetService.js";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -76,6 +78,7 @@ export async function renderAssetsPage() {
   `;
 
   const panel = document.getElementById("inventory-panel");
+  const isAdmin = Boolean(getAdminSession());
 
   try {
     const data = await getInventoryData();
@@ -95,7 +98,7 @@ export async function renderAssetsPage() {
 
       const listMarkup = filtered.length
         ? `<div class="asset-grid">${filtered.map((asset) =>
-            renderAssetCard(asset, categoryLabel(asset, categories))
+            renderAssetCard(asset, categoryLabel(asset, categories), isAdmin)
           ).join("")}</div>`
         : `
           <div class="empty-state">
@@ -143,6 +146,32 @@ export async function renderAssetsPage() {
         renderList();
       });
 
+      panel.querySelectorAll("[data-asset-edit]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!getAdminSession()) return;
+          window.dispatchEvent(new CustomEvent("alkautsar:edit-asset", { detail: { assetId: button.dataset.assetEdit } }));
+        });
+      });
+
+      panel.querySelectorAll("[data-asset-delete]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          if (!getAdminSession()) return;
+          const asset = assets.find((item) => String(item.asset_id || item.id || item.asset_code) === button.dataset.assetDelete);
+          if (!asset) return;
+          const name = asset.asset_name || asset.name || asset.asset_code || "aset ini";
+          if (!window.confirm('Hapus "' + name + '" dari inventaris? Data akan dihapus secara soft delete.')) return;
+          button.disabled = true;
+          button.textContent = "Menghapus...";
+          try {
+            await deleteAdminAsset(asset.asset_id || asset.id);
+            await renderAssetsPage();
+          } catch (error) {
+            window.alert(error.message || "Aset gagal dihapus.");
+            button.disabled = false;
+            button.textContent = "Hapus";
+          }
+        });
+      });
       panel.querySelectorAll("[data-asset-detail]").forEach((button) => {
         button.addEventListener("click", () => {
           const asset = assets.find((item) =>
