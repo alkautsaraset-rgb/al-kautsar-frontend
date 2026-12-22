@@ -1,5 +1,6 @@
 import { renderAssetsPage } from "../pages/AssetsPage.js";
 import { renderAdminDashboardPage } from "../pages/AdminDashboardPage.js";
+import { renderAdminAssetFormPage } from "../pages/AdminAssetFormPage.js";
 import { openLoginDialog } from "../pages/LoginPage.js";
 import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
 
@@ -34,6 +35,8 @@ function renderApplicationShell() {
   else renderAssetsPage();
 
   window.addEventListener("alkautsar:show-inventory", renderAssetsPage);
+  window.addEventListener("alkautsar:show-dashboard", renderAdminDashboardPage);
+  window.addEventListener("alkautsar:show-add-asset", renderAdminAssetFormPage);
 }
 
 function renderHeaderActions() {
