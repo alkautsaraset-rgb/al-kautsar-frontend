@@ -1,4 +1,5 @@
 import { renderAssetsPage } from "../pages/AssetsPage.js";
+import { renderAdminDashboardPage } from "../pages/AdminDashboardPage.js";
 import { openLoginDialog } from "../pages/LoginPage.js";
 import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
 
@@ -29,7 +30,10 @@ function renderApplicationShell() {
   footer.innerHTML = `<div class="site-footer__inner">© ${new Date().getFullYear()} Masjid Al-Kautsar · Sistem Informasi Manajemen Aset</div>`;
 
   renderHeaderActions();
-  renderAssetsPage();
+  if (getAdminSession()) renderAdminDashboardPage();
+  else renderAssetsPage();
+
+  window.addEventListener("alkautsar:show-inventory", renderAssetsPage);
 }
 
 function renderHeaderActions() {
@@ -43,8 +47,12 @@ function renderHeaderActions() {
     })[char]);
     actions.innerHTML = `
       <span class="admin-session-label">Admin: ${safeUsername}</span>
+      <button class="header-tag header-tag--button" type="button" id="admin-dashboard">Dashboard</button>
+      <button class="header-tag header-tag--button" type="button" id="admin-inventory">Inventaris</button>
       <button class="header-tag header-tag--button" type="button" id="admin-logout">Keluar</button>
     `;
+    actions.querySelector("#admin-dashboard").addEventListener("click", renderAdminDashboardPage);
+    actions.querySelector("#admin-inventory").addEventListener("click", renderAssetsPage);
     actions.querySelector("#admin-logout").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
@@ -56,6 +64,7 @@ function renderHeaderActions() {
         window.alert("Sesi lokal dihapus, tetapi server tidak dapat dikonfirmasi. Silakan coba lagi.");
       }
       renderHeaderActions();
+      renderAssetsPage();
     });
   } else {
     actions.innerHTML = `
@@ -63,7 +72,10 @@ function renderHeaderActions() {
       <button class="header-tag header-tag--button" type="button" id="admin-login">Login Admin</button>
     `;
     actions.querySelector("#admin-login").addEventListener("click", () => {
-      openLoginDialog(() => renderHeaderActions());
+      openLoginDialog(() => {
+        renderHeaderActions();
+        renderAdminDashboardPage();
+      });
     });
   }
 }
