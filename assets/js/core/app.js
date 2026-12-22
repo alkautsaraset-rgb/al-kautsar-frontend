@@ -1,13 +1,71 @@
 import { renderAssetsPage } from "../pages/AssetsPage.js";
+import { openLoginDialog } from "../pages/LoginPage.js";
+import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
+
 function renderApplicationShell() {
   const header = document.getElementById("app-header");
   const content = document.getElementById("app-content");
   const footer = document.getElementById("app-footer");
-  if (!header || !content || !footer) return console.error("Struktur elemen aplikasi tidak lengkap.");
+  if (!header || !content || !footer) {
+    console.error("Struktur elemen aplikasi tidak lengkap.");
+    return;
+  }
+
   header.className = "site-header";
-  header.innerHTML = `<div class="site-header__inner"><a class="site-brand" href="./" aria-label="Al-Kautsar, beranda"><span class="site-brand__mark" aria-hidden="true">AK</span><span><span class="site-brand__name">Al-Kautsar</span><span class="site-brand__caption">Manajemen Aset Masjid</span></span></a><span class="header-tag">Sistem Inventaris</span></div>`;
+  header.innerHTML = `
+    <div class="site-header__inner">
+      <a class="site-brand" href="./" aria-label="Al-Kautsar, beranda">
+        <span class="site-brand__mark" aria-hidden="true">AK</span>
+        <span class="site-brand__text">
+          <span class="site-brand__name">Al-Kautsar</span>
+          <span class="site-brand__caption">Manajemen Aset Masjid</span>
+        </span>
+      </a>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  `;
+
   footer.className = "site-footer";
   footer.innerHTML = `<div class="site-footer__inner">© ${new Date().getFullYear()} Masjid Al-Kautsar · Sistem Informasi Manajemen Aset</div>`;
+
+  renderHeaderActions();
   renderAssetsPage();
 }
+
+function renderHeaderActions() {
+  const actions = document.getElementById("header-actions");
+  if (!actions) return;
+
+  const session = getAdminSession();
+  if (session) {
+    const safeUsername = String(session.username).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    actions.innerHTML = `
+      <span class="admin-session-label">Admin: ${safeUsername}</span>
+      <button class="header-tag header-tag--button" type="button" id="admin-logout">Keluar</button>
+    `;
+    actions.querySelector("#admin-logout").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      button.textContent = "Keluar...";
+      try {
+        await logoutAdmin();
+      } catch (error) {
+        console.error("Logout Admin:", error);
+        window.alert("Sesi lokal dihapus, tetapi server tidak dapat dikonfirmasi. Silakan coba lagi.");
+      }
+      renderHeaderActions();
+    });
+  } else {
+    actions.innerHTML = `
+      <span class="header-tag">Sistem Inventaris</span>
+      <button class="header-tag header-tag--button" type="button" id="admin-login">Login Admin</button>
+    `;
+    actions.querySelector("#admin-login").addEventListener("click", () => {
+      openLoginDialog(() => renderHeaderActions());
+    });
+  }
+}
+
 document.addEventListener("DOMContentLoaded", renderApplicationShell);
