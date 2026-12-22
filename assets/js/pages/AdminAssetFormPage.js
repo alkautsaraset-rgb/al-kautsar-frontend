@@ -9,7 +9,7 @@ function escapeHtml(value) {
 }
 
 function renderForm(categories) {
-  return \`
+  return `
     <section class="page-heading">
       <p class="eyebrow">Area administrasi</p>
       <h1>Tambah Aset</h1>
@@ -27,9 +27,9 @@ function renderForm(categories) {
             <label for="category_id">Kategori <span aria-hidden="true">*</span></label>
             <select id="category_id" name="category_id" required>
               <option value="">Pilih kategori</option>
-              \${categories.map((category) => \`
-                <option value="\${escapeHtml(category.category_id)}">\${escapeHtml(category.category_name || category.name || "Kategori")}</option>
-              \`).join("")}
+              ${categories.map((category) => `
+                <option value="${escapeHtml(category.category_id)}">${escapeHtml(category.category_name || category.name || "Kategori")}</option>
+              `).join("")}
             </select>
           </div>
 
@@ -87,7 +87,7 @@ function renderForm(categories) {
         </div>
       </form>
     </section>
-  \`;
+  `;
 }
 
 export async function renderAdminAssetFormPage() {
@@ -96,24 +96,24 @@ export async function renderAdminAssetFormPage() {
 
   if (!getAdminSession()) {
     content.className = "site-main";
-    content.innerHTML = \`
+    content.innerHTML = `
       <section class="surface-card error-state" role="alert">
         <h2>Sesi Admin diperlukan</h2>
         <p>Silakan login kembali untuk menambahkan aset.</p>
       </section>
-    \`;
+    `;
     return;
   }
 
   content.className = "site-main";
-  content.innerHTML = \`
+  content.innerHTML = `
     <section class="page-heading">
       <p class="eyebrow">Area administrasi</p>
       <h1>Tambah Aset</h1>
       <p>Memuat kategori...</p>
     </section>
     <section class="loading-panel" aria-live="polite">Menyiapkan formulir aset...</section>
-  \`;
+  `;
 
   try {
     const { categories } = await getInventoryData();
@@ -189,16 +189,16 @@ export async function renderAdminAssetFormPage() {
       try {
         const result = await createAdminAsset(asset);
         message.className = "admin-form-message is-success";
-        message.textContent = \`Aset berhasil disimpan. Kode aset: \${result?.asset_code || "dibuat oleh sistem"}.\`;
+        message.textContent = `Aset berhasil disimpan. Kode aset: ${result?.asset_code || "dibuat oleh sistem"}.`;
         form.reset();
         syncDateField();
         content.querySelector("#admin-asset-success-actions")?.remove();
-        form.insertAdjacentHTML("afterend", \`
+        form.insertAdjacentHTML("afterend", `
           <div class="admin-form-success-actions" id="admin-asset-success-actions">
             <button class="button button--outline" type="button" id="add-another-asset">Tambah aset lagi</button>
             <button class="button button--primary" type="button" id="view-new-asset-dashboard">Kembali ke Dashboard</button>
           </div>
-        \`);
+        `);
         content.querySelector("#add-another-asset").addEventListener("click", () => {
           content.querySelector("#admin-asset-success-actions")?.remove();
           message.textContent = "";
@@ -217,13 +217,13 @@ export async function renderAdminAssetFormPage() {
     });
   } catch (error) {
     console.error("Gagal menyiapkan formulir aset:", error);
-    content.innerHTML = \`
+    content.innerHTML = `
       <section class="surface-card error-state" role="alert">
         <h2>Formulir belum dapat dimuat</h2>
-        <p>\${escapeHtml(error.message || "Terjadi kesalahan koneksi.")}</p>
+        <p>${escapeHtml(error.message || "Terjadi kesalahan koneksi.")}</p>
         <button class="button button--primary" id="retry-admin-asset-form" type="button">Coba lagi</button>
       </section>
-    \`;
+    `;
     content.querySelector("#retry-admin-asset-form")?.addEventListener("click", renderAdminAssetFormPage);
   }
 }
