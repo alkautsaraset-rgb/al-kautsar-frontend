@@ -41,3 +41,27 @@
   .header-actions .header-tag--button{display:inline-flex}
   .header-actions{flex-wrap:wrap;justify-content:flex-end}
 }
+
+
+/* Form tambah aset Admin */
+.admin-form-card{padding:24px;border:1px solid var(--color-border);border-radius:16px;background:#fff;box-shadow:0 5px 20px #0f172a08}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.admin-form-field{display:grid;align-content:start;gap:8px;min-width:0}
+.admin-form-field--full{grid-column:1/-1}
+.admin-form-field label{color:#243b2c;font-size:.88rem;font-weight:700}
+.admin-form-field label span[aria-hidden="true"],.admin-form-required-note span{color:#b42318}
+.admin-form-optional,.admin-form-field small{color:var(--color-muted);font-size:.78rem;font-weight:400}
+.admin-form-field input,.admin-form-field select,.admin-form-field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #d7ded9;border-radius:9px;background:#fff;color:#1f2937}
+.admin-form-field textarea{min-height:110px;resize:vertical}
+.admin-form-field input:focus,.admin-form-field select:focus,.admin-form-field textarea:focus{outline:2px solid #43865b;outline-offset:1px}
+.admin-form-field [hidden]{display:none!important}
+.admin-form-required-note{margin:20px 0 0;color:var(--color-muted);font-size:.8rem}
+.admin-form-message{min-height:1.2em;margin:12px 0 0;font-size:.88rem;line-height:1.5}
+.admin-form-message.is-error{color:#b42318}
+.admin-form-message.is-success{padding:11px 13px;border:1px solid #b8dfc2;border-radius:9px;color:#14532d;background:#edf8ef}
+.admin-form-actions,.admin-form-success-actions,.admin-dashboard__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.admin-form-actions{margin-top:18px;padding-top:18px;border-top:1px solid #eef0ee}
+.admin-form-actions .button:disabled{opacity:.65;cursor:wait}
+.admin-form-success-actions{justify-content:flex-start;margin-top:16px}
+.admin-dashboard__actions{justify-content:flex-end}
+@media(max-width:600px){.admin-form-card{padding:18px}.admin-form-grid{grid-template-columns:1fr;gap:16px}.admin-form-field--full{grid-column:auto}.admin-form-actions .button,.admin-form-success-actions .button{flex:1}}
