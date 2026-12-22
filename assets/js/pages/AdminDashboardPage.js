@@ -90,12 +90,18 @@ export async function renderAdminDashboardPage() {
           </section>
         </div>
         <div class="admin-dashboard__footer">
-          <p>Pengelolaan dan perubahan data aset akan tersedia pada tahap berikutnya.</p>
-          <button class="button button--outline" id="admin-view-inventory" type="button">Lihat inventaris publik</button>
+          <p>Kelola pencatatan aset Masjid Al-Kautsar.</p>
+          <div class="admin-dashboard__actions">
+            <button class="button button--primary" id="admin-add-asset" type="button">+ Tambah aset</button>
+            <button class="button button--outline" id="admin-view-inventory" type="button">Lihat inventaris publik</button>
+          </div>
         </div>
       </section>
     `;
 
+    content.querySelector("#admin-add-asset")?.addEventListener("click", () => {
+      window.dispatchEvent(new CustomEvent("alkautsar:show-add-asset"));
+    });
     content.querySelector("#admin-view-inventory")?.addEventListener("click", () => {
       window.dispatchEvent(new CustomEvent("alkautsar:show-inventory"));
     });
