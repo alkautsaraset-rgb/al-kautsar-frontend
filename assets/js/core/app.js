@@ -1,6 +1,7 @@
 import { renderAssetsPage } from "../pages/AssetsPageV2.js";
 import { renderAdminDashboardPage } from "../pages/AdminDashboardPageV2.js";
 import { renderAdminAssetFormPage } from "../pages/AdminAssetFormPageV2.js";
+import { renderAdminAssetReportsPage } from "../pages/AdminAssetReportsPage.js";
 import { openLoginDialog } from "../pages/LoginPage.js";
 import { getAdminSession, logoutAdmin } from "../services/AuthService.js";
 
@@ -36,6 +37,7 @@ function renderApplicationShell() {
 
   window.addEventListener("alkautsar:show-inventory", renderAssetsPage);
   window.addEventListener("alkautsar:show-dashboard", renderAdminDashboardPage);
+  window.addEventListener("alkautsar:show-reports", renderAdminAssetReportsPage);
   window.addEventListener("alkautsar:show-add-asset", () => renderAdminAssetFormPage());
   window.addEventListener("alkautsar:edit-asset", (event) => renderAdminAssetFormPage(event.detail?.assetId));
 }
@@ -53,10 +55,12 @@ function renderHeaderActions() {
       <span class="admin-session-label">Admin: ${safeUsername}</span>
       <button class="header-tag header-tag--button" type="button" id="admin-dashboard">Dashboard</button>
       <button class="header-tag header-tag--button" type="button" id="admin-inventory">Inventaris</button>
+      <button class="header-tag header-tag--button" type="button" id="admin-reports">Laporan</button>
       <button class="header-tag header-tag--button" type="button" id="admin-logout">Keluar</button>
     `;
     actions.querySelector("#admin-dashboard").addEventListener("click", renderAdminDashboardPage);
     actions.querySelector("#admin-inventory").addEventListener("click", renderAssetsPage);
+    actions.querySelector("#admin-reports").addEventListener("click", renderAdminAssetReportsPage);
     actions.querySelector("#admin-logout").addEventListener("click", async (event) => {
       const button = event.currentTarget;
       button.disabled = true;
